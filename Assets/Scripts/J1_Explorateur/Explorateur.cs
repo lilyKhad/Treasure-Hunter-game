@@ -5,6 +5,8 @@ public class Explorateur : MonoBehaviour
 {
     public float vitesse = 8f;
     public float limite = 13f;
+    public float multiplicateurVitesse = 1f;  // pour un futur bonus de vitesse
+    public float vitesseRotation = 15f;
 
     Rigidbody rb;
     Vector3 direction;
@@ -24,10 +26,16 @@ public class Explorateur : MonoBehaviour
 
     void FixedUpdate()
     {
-        Vector3 p = rb.position + direction * vitesse * Time.fixedDeltaTime;
+        Vector3 p = rb.position + direction * vitesse * multiplicateurVitesse * Time.fixedDeltaTime;
         p.x = Mathf.Clamp(p.x, -limite, limite);
         p.z = Mathf.Clamp(p.z, -limite, limite);
         rb.MovePosition(p);
+
+        if (direction != Vector3.zero)
+        {
+            Quaternion cible = Quaternion.LookRotation(direction);
+            rb.MoveRotation(Quaternion.Slerp(rb.rotation, cible, vitesseRotation * Time.fixedDeltaTime));
+        }
     }
 
     void OnTriggerEnter(Collider autre)
