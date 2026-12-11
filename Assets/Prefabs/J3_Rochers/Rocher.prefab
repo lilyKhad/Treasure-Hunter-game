@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 1612980644398313824}
   - component: {fileID: 1093930376763962703}
   - component: {fileID: 4128418957169941331}
+  - component: {fileID: 3878909979775122583}
   m_Layer: 0
   m_Name: Rocher
   m_TagString: Rocher
@@ -154,3 +155,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjetTombant
   limiteBas: -2
+--- !u!114 &3878909979775122583
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7746426930726349294}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eeaf16628b343b747ae21f9666e9f866, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LookRocher
+  irregularite: 0.45
