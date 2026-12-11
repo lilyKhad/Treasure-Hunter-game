@@ -747,6 +747,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4014840317771441359}
   - component: {fileID: 2063718081888714918}
+  - component: {fileID: 5035544541075491434}
   m_Layer: 0
   m_Name: GameManager_UI
   m_TagString: Untagged
@@ -790,6 +791,18 @@ MonoBehaviour:
   bonusVictoireParVie: 50
   dureeRepit: 1
   afficherMenuAuDemarrage: 1
+--- !u!114 &5035544541075491434
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3408434213325524143}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf9daf29d60524440b7bad5eb40de18d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Niveaux
 --- !u!1 &3665431429694266105
 GameObject:
   m_ObjectHideFlags: 0
