@@ -22,9 +22,13 @@ public class GameManager : MonoBehaviour
     // Le prefab GameManager_UI (avec l'interface) l'active pour afficher le menu.
     public bool afficherMenuAuDemarrage = false;
 
+    // Niveau en cours (fixé par Niveaux). Vide dans les scènes de test : un seul meilleur score.
+    public string niveau = "";
+
     public EtatJeu etat { get; private set; } = EtatJeu.Menu;
     public float tempsJeu { get; private set; }
     public int meilleurScore { get; private set; }
+    public bool nouveauRecord { get; private set; }   // la partie qui vient de finir a battu le record
     public bool EnRepit => repit > 0f;
     public bool TresorDisponible => piecesCollectees >= piecesPourTresor;
 
@@ -34,7 +38,7 @@ public class GameManager : MonoBehaviour
     void Awake()
     {
         instance = this;
-        meilleurScore = PlayerPrefs.GetInt("meilleurScore", 0);
+        meilleurScore = LireMeilleurScore(niveau);
 
         if (afficherMenuAuDemarrage && !rejouerDirect) ChangerEtat(EtatJeu.Menu);
         else ChangerEtat(EtatJeu.Jeu);
@@ -104,12 +108,32 @@ public class GameManager : MonoBehaviour
 #endif
     }
 
+    // ---------- Meilleur score : un par niveau (PlayerPrefs) ----------
+    // Appelée par Niveaux quand le joueur choisit Facile, Moyen ou Difficile.
+    public void ChoisirNiveau(string nom)
+    {
+        niveau = nom;
+        meilleurScore = LireMeilleurScore(nom);
+    }
+
+    public static int LireMeilleurScore(string nom)
+    {
+        return PlayerPrefs.GetInt(CleMeilleurScore(nom), 0);
+    }
+
+    // « meilleurScore_Facile », « meilleurScore_Moyen »... ou « meilleurScore » sans niveau
+    static string CleMeilleurScore(string nom)
+    {
+        return nom == "" ? "meilleurScore" : "meilleurScore_" + nom;
+    }
+
     void Terminer(EtatJeu fin)
     {
-        if (score > meilleurScore)
+        nouveauRecord = score > meilleurScore;
+        if (nouveauRecord)
         {
             meilleurScore = score;
-            PlayerPrefs.SetInt("meilleurScore", meilleurScore);
+            PlayerPrefs.SetInt(CleMeilleurScore(niveau), meilleurScore);
             PlayerPrefs.Save();
         }
         ChangerEtat(fin);
