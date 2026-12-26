@@ -6,7 +6,8 @@ public class Niveaux : MonoBehaviour
 {
     static int niveau = 1; // 0 = Facile, 1 = Moyen, 2 = Difficile (garde apres Rejouer)
 
-    readonly string[] noms = { "Facile", "Moyen", "Difficile" };
+    // public static : l'interface s'en sert pour afficher le meilleur score de chaque niveau
+    public static readonly string[] noms = { "Facile", "Moyen", "Difficile" };
     readonly int[] vies = { 5, 3, 2 };
     readonly int[] pieces = { 8, 10, 15 };
     readonly float[] periode = { 1.5f, 1f, 0.7f };
@@ -19,6 +20,7 @@ public class Niveaux : MonoBehaviour
     {
         GameManager.instance.vies = vies[niveau];
         GameManager.instance.piecesPourTresor = pieces[niveau];
+        GameManager.instance.ChoisirNiveau(noms[niveau]);   // charge le record de ce niveau
 
         Generateur rochers = FindAnyObjectByType<Generateur>();
         if (rochers == null) return;

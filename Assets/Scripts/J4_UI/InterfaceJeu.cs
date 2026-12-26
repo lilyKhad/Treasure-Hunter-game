@@ -77,7 +77,9 @@ public class InterfaceJeu : MonoBehaviour
         {
             texteObjectifMenu.text = "Ramasse " + gm.piecesPourTresor
                                    + " pièces pour faire apparaître le trésor, et évite les rochers !";
-            texteMeilleurMenu.text = "Meilleur score : " + gm.meilleurScore;
+            texteMeilleurMenu.text = gm.niveau == ""
+                                   ? "Meilleur score : " + gm.meilleurScore
+                                   : MeilleursParNiveau();
         }
 
         if (panneauFin.activeSelf)
@@ -85,11 +87,22 @@ public class InterfaceJeu : MonoBehaviour
             bool gagne = etat == EtatJeu.Victoire;
             texteTitreFin.text = gagne ? "VICTOIRE !" : "PARTIE TERMINÉE";
             texteTitreFin.color = gagne ? couleurVictoire : couleurDanger;
-            texteDetailFin.text = "Score : " + gm.score
-                                + "\nMeilleur score : " + gm.meilleurScore
+            string niveau = gm.niveau == "" ? "" : "   (niveau " + gm.niveau + ")";
+            string record = gm.nouveauRecord ? "   NOUVEAU RECORD !" : "";
+            texteDetailFin.text = "Score : " + gm.score + niveau
+                                + "\nMeilleur score : " + gm.meilleurScore + record
                                 + "\nTemps : " + FormatTemps(gm.tempsJeu)
                                 + "\n\nEntrée pour rejouer";
         }
+    }
+
+    // « Records :  Facile 120   Moyen 80   Difficile 0 »
+    static string MeilleursParNiveau()
+    {
+        string texte = "Records : ";
+        foreach (string nom in Niveaux.noms)
+            texte += "  " + nom + " " + GameManager.LireMeilleurScore(nom);
+        return texte;
     }
 
     static string FormatTemps(float t)
